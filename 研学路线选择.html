@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宁乡文旅研学活动</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#d1d5db',
+                        accent: '#dc2626',
+                        neutral: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                        'slide-down': 'slideDown 0.5s ease-in-out',
+                        'slide-left': 'slideLeft 0.5s ease-in-out',
+                        'slide-right': 'slideRight 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideLeft: {
+                            '0%': { transform: 'translateX(20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideRight: {
+                            '0%': { transform: 'translateX(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-90 shadow-md bg-blur">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-map-marker text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">宁乡文旅研学</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-primary transition-all-300">首页</a>
+                <a href="#history" class="text-gray-700 hover:text-primary transition-all-300">历史底蕴</a>
+                <a href="#red-culture" class="text-gray-700 hover:text-primary transition-all-300">红色文化</a>
+                <a href="#intangible-culture" class="text-gray-700 hover:text-primary transition-all-300">非遗传承</a>
+                <a href="#routes" class="text-gray-700 hover:text-primary transition-all-300">研学路线</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="text-gray-700 hover:text-primary py-2 transition-all-300">首页</a>
+                <a href="#history" class="text-gray-700 hover:text-primary py-2 transition-all-300">历史底蕴</a>
+                <a href="#red-culture" class="text-gray-700 hover:text-primary py-2 transition-all-300">红色文化</a>
+                <a href="#intangible-culture" class="text-gray-700 hover:text-primary py-2 transition-all-300">非遗传承</a>
+                <a href="#routes" class="text-gray-700 hover:text-primary py-2 transition-all-300">研学路线</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页英雄区 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="relative h-full w-full">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary/70 to-dark/50 z-10"></div>
+                <div class="swiper-container h-full w-full" id="hero-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide h-full">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/7bc7c86a0d73e37d0317ce9ad74b8394~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772690&x-signature=UBq2KnNLFGNYMukVnffuTLSQWrw%3D" alt="炭河古城" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide h-full">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1245511344553459728~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772689&x-signature=ezWwXydF1Gx1vNLUd0PPv2HwaxQ%3D" alt="沩山大佛" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide h-full">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/87caac5bb2c4bd77626bb57ed6f2b50f~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772769&x-signature=MV1I1JKQRUXOqjUDFCAKiU3lEJs%3D" alt="灰汤温泉" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide h-full">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/9f45a232bb6ce8031e6b320143b01e32~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772781&x-signature=wNEZnaf80Hm5ZE3dntPY90BipWY%3D" alt="关山古镇" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 z-20 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 text-shadow-lg animate-fade-in">宁乡文旅研学活动</h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto text-shadow animate-slide-up">探索宁乡的历史底蕴、红色文化与非遗传承，开启一段难忘的研学之旅</p>
+            <a href="#routes" class="inline-block bg-accent hover:bg-accent/90 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all-300 animate-slide-up">
+                开始研学路线选择
+            </a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <a href="#history" class="text-white text-3xl">
+                <i class="fa fa-angle-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 历史底蕴 -->
+    <section id="history" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">历史底蕴</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-3xl mx-auto">宁乡历史悠久，文化底蕴深厚，拥有众多历史遗迹和文化景观，见证了宁乡的发展变迁。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all-300">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/8ec2631f71e0415c22b9ef58ce645f9a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772690&x-signature=vjgg447adbwd0Rc%2FYH3%2FAoX1H30%3D" alt="炭河古城" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">炭河古城</h3>
+                        <p class="text-gray-600">炭河古城是中国首个周文化主题公园，再现了3000年前的西周社会风貌，是感受古宁乡文化的重要场所。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all-300">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/05d575dbb0cedc19b81691b603f2493c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772781&x-signature=NiE3xnDB3YgkxkBUdqZIwWjlugI%3D" alt="关山古镇" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">关山古镇</h3>
+                        <p class="text-gray-600">关山古镇是三国时期关羽屯兵之地，拥有丰富的三国文化遗迹，是体验三国文化的好去处。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all-300">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1245511344469573666~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772689&x-signature=NbXIZ4UXQyJ5ZAci3Ot%2BS4rRB6o%3D" alt="密印寺" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">密印寺</h3>
+                        <p class="text-gray-600">密印寺是中国佛教南禅五大宗之一沩仰宗的祖庭，始建于唐代，历史悠久，文化底蕴深厚。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 红色文化 -->
+    <section id="red-culture" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">红色文化</h2>
+                <div class="w-24 h-1 bg-accent mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-3xl mx-auto">宁乡是革命老区，拥有丰富的红色文化资源，是开展爱国主义教育和革命传统教育的重要基地。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold mb-4 text-accent">刘少奇故里</h3>
+                    <p class="text-gray-600 mb-6">刘少奇故里是全国重点文物保护单位、全国爱国主义教育示范基地、国家AAAAA级旅游景区，是缅怀刘少奇同志光辉一生的重要场所。</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                            <span>刘少奇同志纪念馆</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                            <span>刘少奇同志故居</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                            <span>花明楼</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                            <span>刘少奇铜像广场</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/0d5ddfaa38ad7385419801f21c14c0f6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=1xpCZmkP2v5Yf1XVfvpyURJtzUA%3D" alt="红色文化教育" class="w-full h-auto rounded-lg shadow-lg">
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/63c7ac1d0537e7d4def7aa926d0df442~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=ZMfKmSDaIEhRh6oX7U3U5SbhLiE%3D" alt="红色教育基地" class="w-full h-auto rounded-lg shadow-lg">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent">红色教育基地</h3>
+                    <p class="text-gray-600 mb-6">宁乡拥有多个红色教育基地，包括何叔衡故居、谢觉哉故居等，是开展红色研学活动的理想场所。</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <h4 class="font-bold mb-2">何叔衡故居</h4>
+                            <p class="text-gray-600 text-sm">何叔衡是中国共产党的创始人之一，故居保存完好，是重要的红色旅游景点。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <h4 class="font-bold mb-2">谢觉哉故居</h4>
+                            <p class="text-gray-600 text-sm">谢觉哉是中国共产党的优秀党员，故居展示了他的生平事迹和革命精神。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 非遗传承 -->
+    <section id="intangible-culture" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">非遗传承</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-3xl mx-auto">宁乡拥有丰富的非物质文化遗产，包括传统工艺、民俗文化等，是中华文化的重要组成部分。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-neutral rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all-300">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-fire text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">青铜器制作技艺</h3>
+                        <p class="text-gray-600">宁乡是中国青铜文化的重要发源地之一，青铜器制作技艺历史悠久，工艺精湛，是国家级非物质文化遗产。</p>
+                    </div>
+                    <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/923611336722219257~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=9%2B1YGe%2F48y3xG7%2BDGwPEcKenMGQ%3D" alt="青铜器制作技艺" class="w-full h-48 object-cover">
+                </div>
+                
+                <div class="bg-neutral rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all-300">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-music text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">皮影戏</h3>
+                        <p class="text-gray-600">宁乡皮影戏是湖南皮影戏的重要流派之一，具有独特的艺术风格和地方特色，是省级非物质文化遗产。</p>
+                    </div>
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/8e584049c0f1f9bb64cb8e69c4e76ed1~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=qG7QIA2Z9Ba%2BCTQw3bOgmDV2kEM%3D" alt="皮影戏" class="w-full h-48 object-cover">
+                </div>
+                
+                <div class="bg-neutral rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all-300">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-cutlery text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">宁乡四碟八碗</h3>
+                        <p class="text-gray-600">宁乡四碟八碗是宁乡传统饮食文化的代表，体现了宁乡人民的饮食智慧和文化特色，是市级非物质文化遗产。</p>
+                    </div>
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/705d2bf5eaca4739778975984f13fd4a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=MSimdmba9a4JzZCqwKGbFfJgrMM%3D" alt="宁乡四碟八碗" class="w-full h-48 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研学路线 -->
+    <section id="routes" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">研学路线选择</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-3xl mx-auto">通过回答以下问题，我们将为您推荐最适合的研学路线。</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 max-w-4xl mx-auto">
+                <div id="quiz-container">
+                    <h3 class="text-2xl font-bold mb-6 text-center">研学兴趣调查问卷</h3>
+                    
+                    <div id="quiz-progress" class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
+                        <div id="quiz-progress-bar" class="bg-primary h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                    
+                    <div id="question-container" class="mb-8">
+                        <!-- 问题将通过JavaScript动态加载 -->
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button id="prev-btn" class="bg-gray-200 text-gray-700 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 transition-all-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                            上一题
+                        </button>
+                        <button id="next-btn" class="bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary/90 transition-all-300">
+                            下一题
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="result-container" class="hidden">
+                    <h3 class="text-2xl font-bold mb-6 text-center">您的研学路线推荐</h3>
+                    
+                    <div id="result-content" class="mb-8">
+                        <!-- 结果将通过JavaScript动态加载 -->
+                    </div>
+                    
+                    <div class="text-center">
+                        <button id="restart-btn" class="bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary/90 transition-all-300">
+                            重新开始
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 路线详情模态框 -->
+    <div id="route-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto z-10">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content">
+                    <!-- 路线详情将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">宁乡文旅研学</h4>
+                    <p class="text-gray-400">探索宁乡的历史底蕴、红色文化与非遗传承，开启一段难忘的研学之旅。</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-2"></i>
+                            <span>湖南省宁乡市</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mt-1 mr-2"></i>
+                            <span>0731-12345678</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mt-1 mr-2"></i>
+                            <span>ningxiang@example.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-all-300">首页</a></li>
+                        <li><a href="#history" class="text-gray-400 hover:text-white transition-all-300">历史底蕴</a></li>
+                        <li><a href="#red-culture" class="text-gray-400 hover:text-white transition-all-300">红色文化</a></li>
+                        <li><a href="#intangible-culture" class="text-gray-400 hover:text-white transition-all-300">非遗传承</a></li>
+                        <li><a href="#routes" class="text-gray-400 hover:text-white transition-all-300">研学路线</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 宁乡文旅研学活动. 版权所有.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-primary/90 transition-all-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 回到顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // 研学路线调查问卷
+        const quizData = [
+            {
+                question: "您对以下哪种文化最感兴趣？",
+                options: [
+                    { text: "红色革命文化", value: "red" },
+                    { text: "自然风光与生态文化", value: "nature" },
+                    { text: "传统手工艺与非遗文化", value: "craft" },
+                    { text: "乡村民俗与传统文化", value: "rural" }
+                ]
+            },
+            {
+                question: "您希望在研学活动中获得哪种体验？",
+                options: [
+                    { text: "历史教育与精神洗礼", value: "red" },
+                    { text: "自然探索与休闲放松", value: "nature" },
+                    { text: "手工制作与技艺学习", value: "craft" },
+                    { text: "民俗体验与乡村生活", value: "rural" }
+                ]
+            },
+            {
+                question: "您对以下哪个景点最感兴趣？",
+                options: [
+                    { text: "刘少奇故里", value: "red" },
+                    { text: "沩山风景名胜区", value: "nature" },
+                    { text: "炭河里青铜器制作工坊", value: "craft" },
+                    { text: "关山古镇", value: "rural" }
+                ]
+            },
+            {
+                question: "您喜欢哪种类型的活动？",
+                options: [
+                    { text: "参观纪念馆、听革命故事", value: "red" },
+                    { text: "登山、观景、温泉", value: "nature" },
+                    { text: "学习传统工艺制作", value: "craft" },
+                    { text: "体验农耕生活、民宿", value: "rural" }
+                ]
+            },
+            {
+                question: "您对历史人物的故事感兴趣吗？",
+                options: [
+                    { text: "非常感兴趣", value: "red" },
+                    { text: "一般", value: "neutral" },
+                    { text: "不太感兴趣", value: "neutral" },
+                    { text: "不感兴趣", value: "neutral" }
+                ]
+            },
+            {
+                question: "您喜欢户外活动吗？",
+                options: [
+                    { text: "非常喜欢", value: "nature" },
+                    { text: "一般", value: "neutral" },
+                    { text: "不太喜欢", value: "neutral" },
+                    { text: "不喜欢", value: "neutral" }
+                ]
+            },
+            {
+                question: "您对手工制作感兴趣吗？",
+                options: [
+                    { text: "非常感兴趣", value: "craft" },
+                    { text: "一般", value: "neutral" },
+                    { text: "不太感兴趣", value: "neutral" },
+                    { text: "不感兴趣", value: "neutral" }
+                ]
+            },
+            {
+                question: "您对乡村生活感兴趣吗？",
+                options: [
+                    { text: "非常感兴趣", value: "rural" },
+                    { text: "一般", value: "neutral" },
+                    { text: "不太感兴趣", value: "neutral" },
+                    { text: "不感兴趣", value: "neutral" }
+                ]
+            },
+            {
+                question: "您希望研学活动的节奏是？",
+                options: [
+                    { text: "充实紧凑", value: "red" },
+                    { text: "轻松休闲", value: "nature" },
+                    { text: "专注深入", value: "craft" },
+                    { text: "缓慢体验", value: "rural" }
+                ]
+            },
+            {
+                question: "您最希望从研学活动中获得什么？",
+                options: [
+                    { text: "知识与思想的提升", value: "red" },
+                    { text: "身心的放松与愉悦", value: "nature" },
+                    { text: "技能的学习与掌握", value: "craft" },
+                    { text: "文化的体验与感受", value: "rural" }
+                ]
+            }
+        ];
+
+        const routeData = [
+            {
+                id: "red",
+                name: "红色寻根·信仰之路",
+                description: "这条路线将带您走进宁乡的红色历史，缅怀革命先辈的光辉事迹，接受爱国主义教育和精神洗礼。",
+                image: "https://p11-doubao-search-sign.byteimg.com/labis/0d5ddfaa38ad7385419801f21c14c0f6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=1xpCZmkP2v5Yf1XVfvpyURJtzUA%3D",
+                highlights: [
+                    "刘少奇故里（献花、宣誓）",
+                    "何叔衡故居",
+                    "谢觉哉故居"
+                ],
+                activities: [
+                    "开展“红色故事会”，邀请老党员后代分享革命先辈的感人故事",
+                    "参观革命纪念馆，了解革命历史",
+                    "在刘少奇铜像前举行宣誓仪式，缅怀革命先辈"
+                ]
+            },
+            {
+                id: "nature",
+                name: "山水探秘·诗意之路",
+                description: "这条路线将带您领略宁乡的自然风光，感受山水之美，体验禅茶文化，放松身心。",
+                image: "https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1245511344553459728~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772689&x-signature=ezWwXydF1Gx1vNLUd0PPv2HwaxQ%3D",
+                highlights: [
+                    "炭河古城（看《炭河千古情》）",
+                    "沩山风景名胜区（登山、禅茶体验）",
+                    "灰汤温泉（休闲疗愈）"
+                ],
+                activities: [
+                    "观看《炭河千古情》大型演出，感受西周文化",
+                    "登沩山，欣赏自然风光，体验禅茶制作",
+                    "在灰汤温泉放松身心，享受温泉疗愈"
+                ]
+            },
+            {
+                id: "craft",
+                name: "非遗匠心·传承之路",
+                description: "这条路线将带您走进宁乡的非遗文化，体验传统手工艺制作，感受非遗传承人的匠心精神。",
+                image: "https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/923611336722219257~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772753&x-signature=9%2B1YGe%2F48y3xG7%2BDGwPEcKenMGQ%3D",
+                highlights: [
+                    "炭河里青铜器制作工坊（体验陶范铸造）",
+                    "非遗皮影戏馆（学习表演一段）",
+                    "宁乡四碟八碗美食制作体验"
+                ],
+                activities: [
+                    "在青铜器制作工坊体验陶范铸造技艺",
+                    "在皮影戏馆学习皮影戏表演，亲手制作皮影",
+                    "学习制作宁乡传统美食四碟八碗，感受饮食文化"
+                ]
+            },
+            {
+                id: "rural",
+                name: "村落寻幽·乡愁之路",
+                description: "这条路线将带您走进宁乡的美丽乡村，体验乡村生活，感受乡村振兴的成果，寻找乡愁记忆。",
+                image: "https://p26-doubao-search-sign.byteimg.com/tos-cn-i-tjoges91tu/TKhPwm08iQdTfY~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1776772781&x-signature=iCwXYPkNYBbFWQmPO3iziBWREW4%3D",
+                highlights: [
+                    "关山古镇（三国文化体验）",
+                    "芦泉湾美丽乡村（民宿体验、农耕文化）",
+                    "沙田乡（走访乡村振兴示范点）"
+                ],
+                activities: [
+                    "在关山古镇体验三国文化，参与三国主题活动",
+                    "在芦泉湾民宿体验乡村生活，参与农耕活动",
+                    "走访沙田乡乡村振兴示范点，了解乡村发展成果"
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const progressBar = document.getElementById('quiz-progress-bar');
+
+        // 加载问题
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            questionContainer.innerHTML = `
+                <h4 class="text-lg font-bold mb-4">${currentQuestion + 1}. ${question.question}</h4>
+                <div class="space-y-3">
+                    ${question.options.map((option, index) => `
+                        <div class="flex items-center">
+                            <input type="radio" id="option-${index}" name="answer" value="${option.value}" class="mr-2" ${userAnswers[currentQuestion] === option.value ? 'checked' : ''}>
+                            <label for="option-${index}">${option.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // 更新进度条
+            progressBar.style.width = `${(currentQuestion + 1) / quizData.length * 100}%`;
+
+            // 更新按钮状态
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? '提交' : '下一题';
+        }
+
+        // 计算结果
+        function calculateResult() {
+            const scores = {
+                red: 0,
+                nature: 0,
+                craft: 0,
+                rural: 0,
+                neutral: 0
+            };
+
+            userAnswers.forEach(answer => {
+                if (scores.hasOwnProperty(answer)) {
+                    scores[answer]++;
+                }
+            });
+
+            // 找出得分最高的路线
+            let highestScore = 0;
+            let recommendedRoute = 'red'; // 默认推荐红色路线
+
+            for (const route in scores) {
+                if (scores[route] > highestScore) {
+                    highestScore = scores[route];
+                    recommendedRoute = route;
+                }
+            }
+
+            return recommendedRoute;
+        }
+
+        // 显示结果
+        function showResult() {
+            const recommendedRouteId = calculateResult();
+            const recommendedRoute = routeData.find(route => route.id === recommendedRouteId);
+
+            document.getElementById('result-content').innerHTML = `
+                <div class="text-center mb-6">
+                    <img src="${recommendedRoute.image}" alt="${recommendedRoute.name}" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-bold text-primary">${recommendedRoute.name}</h4>
+                    <p class="text-gray-600 mt-2">${recommendedRoute.description}</p>
+                </div>
+                
+                <div class="mb-6">
+                    <h5 class="font-bold mb-2">路线亮点：</h5>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        ${recommendedRoute.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="mb-6">
+                    <h5 class="font-bold mb-2">活动安排：</h5>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        ${recommendedRoute.activities.map(activity => `<li>${activity}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="text-center">
+                    <button id="view-route-btn" class="bg-primary text-white font-bold py-2 px-6 rounded-lg hover:bg-primary/90 transition-all-300" data-route-id="${recommendedRoute.id}">
+                        查看详细路线
+                    </button>
+                </div>
+            `;
+
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+
+            // 添加查看路线详情按钮事件
+            document.getElementById('view-route-btn').addEventListener('click', function() {
+                const routeId = this.getAttribute('data-route-id');
+                showRouteDetails(routeId);
+            });
+        }
+
+        // 显示路线详情
+        function showRouteDetails(routeId) {
+            const route = routeData.find(r => r.id === routeId);
+            
+            document.getElementById('modal-title').textContent = route.name;
+            document.getElementById('modal-content').innerHTML = `
+                <img src="${route.image}" alt="${route.name}" class="w-full h-64 object-cover rounded-lg mb-6">
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-2">路线介绍</h4>
+                    <p class="text-gray-600">${route.description}</p>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-2">行程安排</h4>
+                    <div class="space-y-4">
+                        ${route.highlights.map((highlight, index) => `
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center mr-4">
+                                    ${index + 1}
+                                </div>
+                                <div>
+                                    <h5 class="font-bold">${highlight}</h5>
+                                    <p class="text-gray-600 text-sm">${route.activities[index]}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="bg-neutral p-4 rounded-lg">
+                    <h4 class="text-lg font-bold mb-2">研学收获</h4>
+                    <p class="text-gray-600">通过${route.name}，您将深入了解宁乡的${
+                        route.id === 'red' ? '红色历史文化，增强爱国主义情怀' :
+                        route.id === 'nature' ? '自然风光与生态文化，培养环保意识' :
+                        route.id === 'craft' ? '传统手工艺与非遗文化，传承工匠精神' :
+                        '乡村民俗与传统文化，感受乡村振兴成果'
+                    }，获得难忘的研学体验。</p>
+                </div>
+            `;
+
+            document.getElementById('route-modal').classList.remove('hidden');
+        }
+
+        // 关闭模态框
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('route-modal').classList.add('hidden');
+        });
+
+        // 点击模态框背景关闭
+        document.getElementById('route-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // 上一题按钮
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestion > 0) {
+                // 保存当前答案
+                const selectedOption = document.querySelector('input[name="answer"]:checked');
+                if (selectedOption) {
+                    userAnswers[currentQuestion] = selectedOption.value;
+                }
+
+                currentQuestion--;
+                loadQuestion();
+            }
+        });
+
+        // 下一题/提交按钮
+        nextBtn.addEventListener('click', function() {
+            // 检查是否选择了答案
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+            if (!selectedOption) {
+                alert('请选择一个答案');
+                return;
+            }
+
+            // 保存当前答案
+            userAnswers[currentQuestion] = selectedOption.value;
+
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        // 重新开始按钮
+        restartBtn.addEventListener('click', function() {
+            currentQuestion = 0;
+            userAnswers = [];
+            resultContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            loadQuestion();
+        });
+
+        // 初始化
+        loadQuestion();
+
+        // 英雄区轮播
+        document.addEventListener('DOMContentLoaded', function() {
+            // 简单的轮播效果
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('#hero-swiper .swiper-slide');
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.style.display = 'block';
+                    } else {
+                        slide.style.display = 'none';
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                showSlide(currentSlide);
+            }
+
+            // 初始显示第一张幻灯片
+            showSlide(0);
+
+            // 每5秒切换一次幻灯片
+            setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>
